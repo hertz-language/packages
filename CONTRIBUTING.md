@@ -22,7 +22,7 @@ packages/<normalized-package-name>/
 └── versions.json
 ```
 
-Use the schemas in `schema/` and the sample in `packages/example/`.
+Use the schemas in `schema/` and the sample in `examples/spectrum-example/`.
 
 ### package.json
 

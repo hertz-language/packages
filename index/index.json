@@ -1,25 +1,5 @@
 {
-  "packages": [
-    {
-      "compatibility": {
-        "evidence": [],
-        "notes": "Registry schema fixture only. This is not an installable package and does not claim runtime compatibility.",
-        "status": "source-only",
-        "tested_hertz_versions": []
-      },
-      "description": "Example package manifest demonstrating the Hertz Spectrum registry format.",
-      "keywords": [
-        "example",
-        "template"
-      ],
-      "latest_version": null,
-      "manifest": "packages/spectrum-example/package.json",
-      "name": "spectrum-example",
-      "normalized_name": "spectrum-example",
-      "repository": "https://github.com/hertz-language/packages",
-      "versions": "packages/spectrum-example/versions.json"
-    }
-  ],
+  "packages": [],
   "registry": "spectrum",
   "schema_version": 1
 }

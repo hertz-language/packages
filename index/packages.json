@@ -1,7 +1,5 @@
 {
-  "package_names": [
-    "spectrum-example"
-  ],
+  "package_names": [],
   "registry": "spectrum",
   "schema_version": 1
 }
