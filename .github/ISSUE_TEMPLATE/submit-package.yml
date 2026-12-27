@@ -1,0 +1,74 @@
+name: Submit a package
+description: Request review of a package for Hertz Spectrum
+title: "[Package submission]: "
+labels:
+  - package-submission
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form requests a review. It does not publish the package automatically.
+        Read the contribution guide first.
+  - type: input
+    id: name
+    attributes:
+      label: Package name
+      placeholder: my-hertz-package
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: Public GitHub repository
+      placeholder: https://github.com/owner/repository
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Release version (PEP 440)
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: GitHub release artifact URL
+    validations:
+      required: true
+  - type: input
+    id: sha256
+    attributes:
+      label: Artifact SHA-256
+    validations:
+      required: true
+  - type: dropdown
+    id: compatibility
+    attributes:
+      label: Hertz compatibility
+      options: [verified, experimental, source-only]
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Compatibility evidence and notes
+      description: Link tests and explain what has and has not been verified.
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: SPDX license identifier
+      placeholder: MIT
+    validations:
+      required: true
+  - type: checkboxes
+    id: authorization
+    attributes:
+      label: Authorization
+      options:
+        - label: I am authorized to submit this package and release artifact.
+          required: true
+        - label: I have read the Spectrum contribution and security policies.
+          required: true

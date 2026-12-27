@@ -1,0 +1,17 @@
+{
+  "packages": [
+    {
+      "compatibility": "source-only",
+      "description": "Example package manifest demonstrating the Hertz Spectrum registry format.",
+      "keywords": [
+        "example",
+        "template"
+      ],
+      "name": "spectrum-example",
+      "normalized_name": "spectrum-example",
+      "version": null
+    }
+  ],
+  "registry": "spectrum",
+  "schema_version": 1
+}

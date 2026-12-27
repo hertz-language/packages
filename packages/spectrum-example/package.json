@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "name": "spectrum-example",
+  "description": "Example package manifest demonstrating the Hertz Spectrum registry format.",
+  "version": "0.1.0",
+  "repository": "https://github.com/hertz-language/packages",
+  "documentation": "https://github.com/hertz-language/packages/blob/main/CONTRIBUTING.md",
+  "license": "MIT",
+  "authors": ["Hertz Spectrum Maintainers"],
+  "runtime": {"hertz": ">=0.0.1"},
+  "compatibility": {
+    "status": "source-only",
+    "notes": "Registry schema fixture only. This is not an installable package and does not claim runtime compatibility.",
+    "tested_hertz_versions": [],
+    "evidence": []
+  },
+  "distribution": {
+    "type": "source-archive",
+    "url": "https://github.com/hertz-language/packages/archive/refs/heads/main.zip",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "filename": "spectrum-example-0.1.0.zip"
+  },
+  "keywords": ["example", "template"],
+  "dependencies": []
+}

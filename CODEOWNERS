@@ -1,0 +1,6 @@
+# Registry metadata and policy changes require maintainer review.
+/* @hertz-language/maintainers
+/packages/ @hertz-language/maintainers
+/schema/ @hertz-language/maintainers
+/scripts/ @hertz-language/maintainers
+/.github/ @hertz-language/maintainers
