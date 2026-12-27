@@ -71,6 +71,9 @@ def validate() -> int:
     seen: dict[str, str] = {}
     count = 0
 
+    # Git does not track empty directories; an empty registry is valid.
+    PACKAGES.mkdir(parents=True, exist_ok=True)
+
     for package_dir in sorted(path for path in PACKAGES.iterdir() if path.is_dir()):
         manifest_path = package_dir / "package.json"
         versions_path = package_dir / "versions.json"

@@ -24,6 +24,8 @@ def read_json(path: Path):
 
 
 def build_indexes() -> dict[str, dict]:
+    # Git does not track empty directories; an empty registry is valid.
+    PACKAGES.mkdir(parents=True, exist_ok=True)
     records = []
     for package_dir in sorted(path for path in PACKAGES.iterdir() if path.is_dir()):
         manifest_path = package_dir / "package.json"
