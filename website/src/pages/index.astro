@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { packages } from '../data';
+const featured = packages.slice(0, 6);
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout>
+  <section class="hero">
+    <div class="eyebrow"><span class="pulse"></span> THE HERTZ PACKAGE REGISTRY</div>
+    <h1>Build with<br /><span>the spectrum.</span></h1>
+    <p class="hero-copy">Discover, share, and install packages made for the Hertz language. One open registry, built for the community.</p>
+    <div class="hero-actions"><a class="button button-primary" href="#explore">Explore packages <span>↘</span></a><a class="button button-quiet" href="https://github.com/hertz-language/packages/blob/main/CONTRIBUTING.md">Publish a package ↗</a></div>
+    <div class="hero-meta"><span>OPEN REGISTRY</span><span>COMMUNITY MAINTAINED</span><span>PYTHON-COMPATIBLE SYNTAX</span></div>
+    <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+  </section>
+  <section class="explore section-wrap" id="explore">
+    <div class="section-heading"><div><div class="eyebrow">DISCOVER</div><h2>Find your next building block.</h2></div><span class="result-count">{packages.length} {packages.length === 1 ? 'PACKAGE' : 'PACKAGES'} INDEXED</span></div>
+    <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="package-search" type="search" placeholder="Search packages, tools, and keywords…" aria-label="Search packages" /><kbd>/</kbd></div>
+    <div class="package-grid" id="package-grid">
+      {featured.length ? featured.map((pkg) => <a class="package-card" href={`${base}packages/${pkg.normalized_name}/`} data-search={`${pkg.name} ${pkg.description} ${pkg.keywords.join(' ')}`.toLowerCase()}>
+        <div class="card-top"><span class="package-icon">{pkg.name.slice(0, 1).toUpperCase()}</span><span class={`status status-${pkg.compatibility.status}`}>{pkg.compatibility.status}</span></div>
+        <h3>{pkg.name}</h3><p>{pkg.description}</p>
+        <div class="card-bottom"><span>{pkg.latest_version ? `v${pkg.latest_version}` : 'No release yet'}</span><span>View package ↗</span></div>
+      </a>) : <div class="empty-state" id="empty-state"><span class="empty-symbol">∅</span><h3>The registry is just getting started.</h3><p>No packages have been published yet. Be among the first to contribute.</p><a href="https://github.com/hertz-language/packages/blob/main/CONTRIBUTING.md">Read the publishing guide ↗</a></div>}
+    </div>
+    <p class="no-results" id="no-results" hidden>No packages match that search. Try another keyword.</p>
+  </section>
+  <section class="publish-band"><div><div class="eyebrow">MADE SOMETHING FOR HERTZ?</div><h2>Your package belongs here.</h2><p>Publish an open-source package and make it discoverable to every Hertz developer.</p></div><a class="button button-primary" href="https://github.com/hertz-language/packages/blob/main/CONTRIBUTING.md">Start publishing ↗</a></section>
+  <script>
+    const search = document.querySelector<HTMLInputElement>('#package-search');
+    const cards = [...document.querySelectorAll<HTMLElement>('.package-card')];
+    const empty = document.querySelector<HTMLElement>('#no-results');
+    search?.addEventListener('input', () => {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach((card) => {
+        const match = (card.dataset.search ?? '').includes(query);
+        card.hidden = !match;
+        if (match) visible += 1;
+      });
+      if (empty) empty.hidden = visible > 0 || cards.length === 0;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === '/' && !['INPUT', 'TEXTAREA'].includes((event.target as HTMLElement).tagName)) {
+        event.preventDefault(); search?.focus();
+      }
+    });
+  </script>
+</BaseLayout>

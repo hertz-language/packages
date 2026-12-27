@@ -1,0 +1,25 @@
+---
+import { readFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { packages } from '../../data';
+
+export async function getStaticPaths() {
+  return packages.map((pkg) => ({ params: { name: pkg.normalized_name }, props: { pkg } }));
+}
+const { pkg } = Astro.props;
+const root = resolve(process.cwd(), '..');
+const manifest = JSON.parse(await readFile(join(root, pkg.manifest), 'utf8'));
+const history = JSON.parse(await readFile(join(root, pkg.versions), 'utf8'));
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title={`${pkg.name} — Spectrum`} description={pkg.description}>
+  <section class="detail-wrap">
+    <a class="back-link" href={`${base}#explore`}>← Back to packages</a>
+    <div class="detail-heading"><span class="package-icon package-icon-large">{pkg.name.slice(0, 1).toUpperCase()}</span><div><div class="eyebrow">SPECTRUM PACKAGE</div><h1>{pkg.name}</h1><p>{pkg.description}</p></div></div>
+    <div class="detail-meta"><span class={`status status-${pkg.compatibility.status}`}>{pkg.compatibility.status}</span><span>{pkg.latest_version ? `Latest · ${pkg.latest_version}` : 'No published release'}</span><a href={pkg.repository}>Source repository ↗</a></div>
+    <div class="detail-columns"><article class="detail-panel"><div class="eyebrow">ABOUT THIS PACKAGE</div><p>{manifest.description}</p><h2>Compatibility</h2><p>This package is marked <strong>{pkg.compatibility.status}</strong>. Hertz uses Python-compatible source syntax, but it is not CPython. Compatibility with Python packages is not implied.</p>{pkg.keywords?.length > 0 && <><h2>Keywords</h2><div class="keyword-list">{pkg.keywords.map((word: string) => <span>{word}</span>)}</div></>}</article>
+      <aside class="detail-panel release-panel"><div class="eyebrow">RELEASE HISTORY</div>{history.versions?.length ? history.versions.map((release: any) => <div class="release-row"><strong>{release.version}</strong><span>{release.yanked ? 'Yanked' : 'Published'}</span></div>) : <p>No releases listed.</p>}<a class="button button-primary button-full" href={pkg.repository}>View source ↗</a></aside>
+    </div>
+  </section>
+</BaseLayout>
