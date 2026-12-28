@@ -40,7 +40,7 @@ jobs:
           python scripts/validate_packages.py
           python scripts/generate_index.py
       - name: Upload generated indexes
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: spectrum-index
           path: index/
