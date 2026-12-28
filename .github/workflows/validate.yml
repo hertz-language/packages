@@ -3,12 +3,6 @@ name: Validate Spectrum contributions
 on:
   pull_request:
     branches: [main]
-    paths:
-      - "packages/**"
-      - "schema/**"
-      - "scripts/**"
-      - "requirements.txt"
-      - ".github/workflows/validate.yml"
   workflow_dispatch:
 
 permissions:
